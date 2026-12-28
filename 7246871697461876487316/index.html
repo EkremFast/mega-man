@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal: The Flash Version</title>
+<style>
+html,body{margin:0;height:100%;background:#000;color:#ddd;font:14px/1.4 system-ui,sans-serif;overflow:hidden}
+#game{position:fixed;inset:0;margin:auto;width:min(100vw,177.778vh);height:min(100vh,56.25vw)}
+#game ruffle-player,#game ruffle-embed{width:100%;height:100%;display:block}
+#msg{position:fixed;inset:0;display:grid;place-content:center;text-align:center;padding:20px}
+#full{position:fixed;left:8px;top:28%;font:inherit;color:#fff;background:rgba(0,0,0,.55);border:1px solid #777;border-radius:4px;padding:4px 10px;cursor:pointer;opacity:.45}
+#full[hidden]{display:none}
+#full:hover,#full:focus-visible{opacity:1}
+</style>
+</head>
+<body>
+<div id="msg" role="status">Loading…</div>
+<div id="game"></div>
+<button id="full">Full screen</button>
+<script>
+window.RufflePlayer = window.RufflePlayer || {};
+window.RufflePlayer.config = { publicPath: 'ruffle/', autoplay: 'on', unmuteOverlay: 'visible', letterbox: 'on', scale: 'showAll', contextMenu: 'off', splashScreen: true, warnOnUnsupportedContent: false, openUrlMode: 'confirm', logLevel: 'warn' };
+</script>
+<script src="ruffle/ruffle.js"></script>
+<script>
+const msg = document.getElementById('msg'), box = document.getElementById('game');
+const fail = e => { console.error(e); msg.hidden = false; box.remove(); msg.textContent = 'The game could not load. Try refreshing, or use an up-to-date browser.'; };
+addEventListener('load', () => {
+  try {
+    const p = window.RufflePlayer.newest().createPlayer(); box.append(p); window.player = p;
+    p.ruffle().load('portal.swf').then(() => { msg.remove(); p.focus(); }).catch(fail);
+  } catch (e) { fail(e); }
+});
+document.getElementById('full').onclick = e => { e.currentTarget.blur(); if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); if (window.player) window.player.focus(); };
+// The button would cover the game's own text, so it goes away once play starts.
+box.addEventListener('pointerdown', () => { document.getElementById('full').hidden = true; });
+addEventListener('keydown', e => { if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault(); });
+</script>
+</body>
+</html>
