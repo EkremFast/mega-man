@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voltline: Free Neon Action Platformer in Your Browser | Jeremy Anderson Tech</title>
+<meta name="description" content="Voltline is a free neon vector action platformer you play in your browser: seven sectors, boss weapons, a level editor, ghosts and an Endless run. By Jeremy Anderson Tech.">
+<meta name="author" content="Jeremy Anderson Tech">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jeremy Anderson Tech">
+<meta property="og:title" content="Voltline: Free Neon Action Platformer in Your Browser">
+<meta property="og:description" content="Voltline is a free neon vector action platformer you play in your browser: seven sectors, boss weapons, a level editor, ghosts and an Endless run. By Jeremy Anderson Tech.">
+<meta property="og:url" content="https://cptnope.github.io/Voltline/">
+<meta property="og:image" content="https://cptnope.github.io/Voltline/docs/press/itch/site-hero.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="450">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@JAndersonTech">
+<meta name="twitter:title" content="Voltline: Free Neon Action Platformer in Your Browser">
+<meta name="twitter:description" content="Voltline is a free neon vector action platformer you play in your browser: seven sectors, boss weapons, a level editor, ghosts and an Endless run. By Jeremy Anderson Tech.">
+<meta name="twitter:image" content="https://cptnope.github.io/Voltline/docs/press/itch/site-hero.png">
+<link rel="author" href="https://jeremyanderson.tech/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Voltline", "url": "https://cptnope.github.io/Voltline/", "description": "Voltline is a free neon vector action platformer you play in your browser: seven sectors, boss weapons, a level editor, ghosts and an Endless run. By Jeremy Anderson Tech.", "image": "https://cptnope.github.io/Voltline/docs/press/itch/site-hero.png", "genre": ["Platformer", "Action"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "url": "https://cptnope.itch.io/voltline"}, "license": "https://opensource.org/licenses/MIT", "codeRepository": "https://github.com/CptNope/Voltline", "sameAs": ["https://cptnope.itch.io/voltline", "https://jeremyanderson.tech/project/voltline-neon-browser-platformer/", "https://github.com/CptNope/Voltline"], "author": {"@type": "Organization", "name": "Jeremy Anderson Tech", "url": "https://jeremyanderson.tech/"}, "publisher": {"@type": "Organization", "name": "Jeremy Anderson Tech", "url": "https://jeremyanderson.tech/"}}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#120726">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" href="fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Chakra Petch, bundled (SIL Open Font License, see fonts/OFL.txt): no third-party requests */
+@font-face{font-family:"Chakra Petch";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/chakra-petch-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/chakra-petch-latin-700-normal.woff2) format("woff2")}
+/* VOICE: arcade cabinet, playful and punchy
+   IDEA: a vector-display arcade machine; everything drawn in glowing strokes
+   PICTURE: the game canvas itself, full width at the top
+   COLOUR and TYPE: deep violet field, mint/orange/gold strokes; Chakra Petch
+   LAYOUT: title row, cabinet, controls strip, touch pad on phones */
+:root{color-scheme:dark;--bg:#120726;--panel:#1c0d36;--ink:#f3e9ff;--dim:#b7a3d6;--mint:#5ef2c4;--org:#ff8a3d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#2b1150,var(--bg));color:var(--ink);font:16px/1.55 "Chakra Petch",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+main{max-width:1000px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,12px) 40px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:14px}
+h1{margin:0;font-size:clamp(32px,6vw,48px);line-height:1.05;font-weight:700;color:var(--mint);text-shadow:0 0 18px rgba(94,242,196,.45)}
+header p{margin:0;color:var(--dim)}
+.cab{background:var(--panel);border:2px solid #3b1f66;border-radius:18px;padding:clamp(6px,1.4vw,14px);box-shadow:0 0 0 1px #000 inset,0 20px 60px rgba(0,0,0,.5),0 0 40px rgba(124,58,237,.18)}
+.screen{position:relative;aspect-ratio:480/272;border-radius:10px;overflow:hidden;background:#0d0520;outline:none}
+.screen canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;color:var(--dim);font-size:15px;align-items:center}
+.ctrl span{white-space:nowrap}
+kbd{font:inherit;font-size:13px;color:var(--ink);background:#2a1650;border:1px solid #4a2b80;border-bottom-width:3px;border-radius:6px;padding:1px 7px;margin-right:4px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.opts button{font:500 13px "Chakra Petch",sans-serif;color:var(--dim);background:none;border:1px solid #4a2b80;border-radius:8px;padding:6px 12px;cursor:pointer;min-height:36px}
+.opts button:hover,.opts button:focus-visible{color:var(--ink);border-color:var(--mint)}
+.opts button[aria-pressed=false]{opacity:.6;text-decoration:line-through}
+.edp{margin-top:16px;padding:14px;border:1px solid #3b1f66;border-radius:14px;background:var(--panel);display:grid;gap:10px}
+.edp[hidden]{display:none}
+.edrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.edp button{font:500 14px "Chakra Petch",sans-serif;color:var(--ink);background:#2a1650;border:1px solid #4a2b80;border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer}
+.edp button:hover,.edp button:focus-visible{border-color:var(--mint)}
+.edp label{color:var(--dim);font-size:14px}
+.edp .inl{display:flex;gap:6px;align-items:center}
+.edp input{font:15px "Chakra Petch",sans-serif;color:var(--ink);background:#0d0520;border:1px solid #4a2b80;border-radius:8px;padding:6px 8px;min-height:36px;width:13em}
+#edVerified{font-size:14px;color:var(--dim)}#edVerified.ok{color:var(--mint)}
+.edp textarea{width:100%;font:13px/1.4 ui-monospace,Menlo,monospace;color:var(--ink);background:#0d0520;border:1px solid #4a2b80;border-radius:8px;padding:8px;resize:vertical}
+#edMsg{color:var(--mint);font-size:14px}
+.prog{margin-top:16px;padding:12px 14px;border:1px solid #3b1f66;border-radius:14px;background:var(--panel);color:var(--dim);font-size:15px}
+.prog summary{cursor:pointer;color:var(--ink);min-height:28px}
+.prog p{margin:8px 0}
+.prog textarea{width:100%;font:13px/1.4 ui-monospace,Menlo,monospace;color:var(--ink);background:#0d0520;border:1px solid #4a2b80;border-radius:8px;padding:8px;resize:vertical}
+.prog button{font:500 14px "Chakra Petch",sans-serif;color:var(--ink);background:#2a1650;border:1px solid #4a2b80;border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer;margin-top:8px}
+.prog button:hover,.prog button:focus-visible{border-color:var(--mint)}
+#progMsg{color:var(--mint);font-size:14px;margin-left:8px}
+.pad{display:none;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;user-select:none;-webkit-user-select:none;touch-action:none}
+.touch .pad{display:flex}
+.touch .ctrl>span{display:none}
+.touch .ctrl{margin-top:10px}
+.dpad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px);gap:4px}
+.pad button{font:700 15px "Chakra Petch",sans-serif;color:var(--ink);background:#2a1650;border:2px solid #4a2b80;border-radius:12px;touch-action:none;-webkit-tap-highlight-color:transparent}
+.pad button.on{background:#3d2272;border-color:var(--mint)}
+.ab{display:flex;gap:12px;align-items:center}
+.ab button{width:68px;height:68px;border-radius:50%}
+.ab .fire{border-color:var(--org)}
+.mid{display:flex;flex-direction:column;gap:8px}
+.mid button{width:64px;height:36px;font-size:12px}
+@media(max-width:420px){.dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px)}.ab button{width:56px;height:56px}.mid button{width:52px}}
+/* EMBED: inside an iframe (itch.io) or with ?embed, the game screen fills the frame, letterboxed at 480:272.
+   The controls strip, editor panel and progress panel sit below it and scroll into view. On touch screens the
+   pad floats over the bottom of the frame, slightly see-through, so it stays reachable in landscape. */
+.embed body{background:#0d0520;min-height:0}
+.embed main{max-width:none;padding:0 0 24px}
+.embed header{display:none}
+.hsup{margin:0 0 0 auto!important}.hsup a{color:#ffce5c;text-underline-offset:.2em}.hsup a:hover{color:#fff}
+.sup{margin:18px 0 0;color:var(--dim);font-size:15px}.sup a{color:#ffce5c;text-underline-offset:.2em}.sup a:hover{color:#fff}.sup a:focus-visible{outline:2px solid #ffce5c;outline-offset:2px}
+.embed .sup{margin-left:12px;margin-right:12px}
+.embed .cab{display:flex;align-items:center;justify-content:center;height:100vh;height:100dvh;padding:0;border:0;border-radius:0;box-shadow:none;background:#0d0520}
+.embed .screen{width:min(100%,100dvh*480/272);border-radius:0}
+.embed .ctrl,.embed .edp,.embed .prog{margin-left:12px;margin-right:12px}
+.embed body.touch .pad{position:fixed;left:0;right:0;bottom:0;margin:0;padding:10px max(12px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-bottom));pointer-events:none;z-index:5}
+.embed body.touch .pad button{pointer-events:auto;opacity:.72}
+.embed body.touch .pad span{pointer-events:none}
+@media(orientation:landscape){.embed body.touch .pad{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"dpad . mid" "dpad . ab";align-items:end}
+.embed body.touch .dpad{grid-area:dpad}.embed body.touch .ab{grid-area:ab}
+.embed body.touch .mid{grid-area:mid;flex-direction:row;justify-content:flex-end;margin-bottom:8px}}
+</style>
+<script>try{if(self!==top||/[?&]embed\b/.test(location.search))document.documentElement.classList.add('embed')}catch(e){document.documentElement.classList.add('embed')}</script>
+</head>
+<body>
+<main>
+<header><h1>Voltline</h1><p>Six sectors, six wardens, one fortress. Beat each warden, take its weapon, find their weak points.</p><p class="hsup">A free game by <a href="https://jeremyanderson.tech/" target="_blank" rel="noopener">Jeremy Anderson Tech</a> · <a href="https://cptnope.itch.io/voltline" target="_blank" rel="noopener">Voltline on itch.io</a> · <a href="https://cptnope.itch.io/voltline/donate" target="_blank" rel="noopener">Donate</a></p></header>
+<div class="cab"><div class="screen" id="screen" tabindex="0"><canvas id="game" aria-label="Voltline game screen"></canvas></div></div>
+<div class="pad" id="pad">
+<div class="dpad">
+<span></span><button data-k="up">▲</button><span></span>
+<button data-k="left">◀</button><span></span><button data-k="right">▶</button>
+<span></span><button data-k="down">▼</button><span></span>
+</div>
+<div class="mid"><button data-k="start">START</button><button data-k="next">WPN</button></div>
+<div class="ab"><button class="fire" data-k="fire">FIRE</button><button data-k="jump">JUMP</button></div>
+</div><div class="ctrl">
+<span><kbd>←</kbd><kbd>→</kbd>move</span>
+<span><kbd>↑</kbd><kbd>↓</kbd>ladders</span>
+<span><kbd>Z</kbd><kbd>Space</kbd>jump</span>
+<span><kbd>X</kbd>fire · hold to charge</span>
+<span><kbd>↓</kbd>+<kbd>Z</kbd>slide</span>
+<span><kbd>Q</kbd><kbd>E</kbd>switch weapon</span>
+<span><kbd>Enter</kbd>start / pause</span>
+<span><kbd>M</kbd><kbd>N</kbd>music / sound</span>
+<span><kbd>O</kbd>settings</span>
+<span>Keys can be changed in Settings → Controls</span>
+<span>Gamepads work too</span>
+<div class="opts"><button id="optsBtn" type="button">Settings</button><button id="mus" type="button">Music on</button><button id="sfx" type="button">Sound on</button><button id="reset" type="button">Reset progress</button></div>
+</div>
+<section class="edp" id="edp" hidden>
+<div class="edrow"><label class="inl">Name <input id="edName" maxlength="32" autocomplete="off"></label><label class="inl">Author <input id="edAuthor" maxlength="24" autocomplete="off"></label><span id="edVerified"></span></div>
+<div class="edrow"><button type="button" id="edBoss">Boss: Prism Warden</button><button type="button" id="edTheme">Theme: Prism Grid</button><button type="button" id="edWidth">Width: 100</button><button type="button" id="edUndo">Undo</button><button type="button" id="edRedo">Redo</button><button type="button" id="edTest">Playtest</button><button type="button" id="edRoute">Check route</button><button type="button" id="edClear">Clear level</button><button type="button" id="edExit">Exit editor</button></div>
+<label for="edCode">Level code or play link. Copy one to share (the route is checked first), or paste one in and load it.</label>
+<textarea id="edCode" rows="3" spellcheck="false"></textarea>
+<div class="edrow"><button type="button" id="edCopy">Copy code</button><button type="button" id="edLink">Copy play link</button><button type="button" id="edLoad">Load pasted code</button><span id="edMsg" role="status"></span></div>
+</section>
+<details class="prog">
+<summary>Move your progress, or share a playtest report</summary>
+<p>Copy this code on one device and load it on another. It carries cleared sectors, best times, splits, achievements and stats. Loading replaces the progress on the device you load it on.</p>
+<p>Playtesting? <b>Copy playtest report</b> gives a short text summary of where you died, your clears and how long each boss took. It's recorded only on this device and only leaves it if you paste it somewhere.</p>
+<textarea id="progCode" rows="3" spellcheck="false" aria-label="Progress code"></textarea>
+<div class="edrow"><button type="button" id="progCopy">Copy progress code</button><button type="button" id="progLoad">Load progress code</button><button type="button" id="progReport">Copy playtest report</button><span id="progMsg" role="status"></span></div>
+</details>
+<p class="sup">Voltline is free. Enjoying it? <a href="https://cptnope.itch.io/voltline/donate" target="_blank" rel="noopener">Support it with a donation on itch.io</a>. About the game, screenshots and help: <a href="https://jeremyanderson.tech/project/voltline-neon-browser-platformer/" target="_blank" rel="noopener">Voltline on jeremyanderson.tech</a>. Made by <a href="https://jeremyanderson.tech/" target="_blank" rel="noopener">Jeremy Anderson Tech</a>, web development in Worcester County, MA.</p>
+</main>
+<script src="js/core.js"></script>
+<script src="js/world.js"></script>
+<script src="js/input.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/bosses.js"></script>
+<script src="js/midbosses.js"></script>
+<script src="js/step.js"></script>
+<script src="js/render.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/sectors.js"></script>
+<script src="js/rooms.js"></script>
+<script src="js/endless.js"></script>
+<script src="js/route.js"></script>
+<script src="js/records.js"></script>
+<script src="js/replay.js"></script>
+<script src="js/gallery.js"></script>
+<script src="js/story.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
